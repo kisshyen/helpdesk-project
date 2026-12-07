@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Tickets</h2>
+  <a class="btn btn-primary" href="{% url 'ticket_create' %}">New ticket</a>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md">
+    <a href="{% url 'ticket_list' %}" class="text-decoration-none text-dark">
+      <div class="card text-center h-100 shadow-sm border-top border-4 border-secondary">
+        <div class="card-body">
+          <div class="display-6 fw-bold">{{ counts.total }}</div>
+          <div class="text-muted">Total</div>
+        </div>
+      </div>
+    </a>
+  </div>
+  <div class="col-6 col-md">
+    <a href="?status=open" class="text-decoration-none text-dark">
+      <div class="card text-center h-100 shadow-sm border-top border-4 border-primary">
+        <div class="card-body">
+          <div class="display-6 fw-bold">{{ counts.open }}</div>
+          <div class="text-muted">Open</div>
+        </div>
+      </div>
+    </a>
+  </div>
+  <div class="col-6 col-md">
+    <a href="?status=in_progress" class="text-decoration-none text-dark">
+      <div class="card text-center h-100 shadow-sm border-top border-4 border-warning">
+        <div class="card-body">
+          <div class="display-6 fw-bold">{{ counts.in_progress }}</div>
+          <div class="text-muted">In Progress</div>
+        </div>
+      </div>
+    </a>
+  </div>
+  <div class="col-6 col-md">
+    <a href="?status=resolved" class="text-decoration-none text-dark">
+      <div class="card text-center h-100 shadow-sm border-top border-4 border-success">
+        <div class="card-body">
+          <div class="display-6 fw-bold">{{ counts.resolved }}</div>
+          <div class="text-muted">Resolved</div>
+        </div>
+      </div>
+    </a>
+  </div>
+  <div class="col-6 col-md">
+    <a href="?status=closed" class="text-decoration-none text-dark">
+      <div class="card text-center h-100 shadow-sm border-top border-4 border-dark">
+        <div class="card-body">
+          <div class="display-6 fw-bold">{{ counts.closed }}</div>
+          <div class="text-muted">Closed</div>
+        </div>
+      </div>
+    </a>
+  </div>
+  <div class="col-12 col-md">
+    <div class="card text-center h-100 shadow-sm border-top border-4 border-danger">
+      <div class="card-body">
+        <div class="display-6 fw-bold">{{ counts.high }}</div>
+        <div class="text-muted">High priority (unresolved)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<form class="row g-2 mb-3" method="get">
+  <div class="col">
+    <input class="form-control" name="q" value="{{ q }}" placeholder="Search tickets...">
+  </div>
+  <div class="col-auto">
+    <select class="form-select" name="status">
+      <option value="">All statuses</option>
+      {% for value, label in statuses %}
+      <option value="{{ value }}" {% if value == status %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-secondary">Filter</button>
+  </div>
+</form>
+
+<table class="table table-hover">
+  <tr>
+    <th>#</th><th>Title</th><th>Status</th><th>Priority</th><th>Assignee</th><th>Created</th>
+  </tr>
+  {% for t in tickets %}
+  <tr>
+    <td>{{ t.id }}</td>
+    <td><a href="{% url 'ticket_detail' t.pk %}">{{ t.title }}</a></td>
+    <td>{{ t.get_status_display }}</td>
+    <td>{{ t.get_priority_display }}</td>
+    <td>{{ t.assignee|default:"-" }}</td>
+    <td>{{ t.created_at|date:"d M Y" }}</td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="6">No tickets found.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
