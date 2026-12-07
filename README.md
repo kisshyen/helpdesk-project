@@ -5,6 +5,7 @@ A simple ticketing system built with Python and Django as an internship project.
 ## Features
 - Login and logout (Django authentication)
 - Create, view, and update tickets (title, description, status, priority, assignee)
+- Dashboard with stats cards (total, open, in progress, resolved, closed, high priority). Clicking a card filters the list.
 - Comments on tickets, with an "internal" option
 - Search by keyword and filter by status
 - Activity history: records who changed what, and when
@@ -47,6 +48,6 @@ A simple ticketing system built with Python and Django as an internship project.
 - Email notifications when tickets are created or updated
 - File attachments
 - SLA timers and escalation rules
-- Dashboard with ticket statistics
 - REST API
 - Role-based permissions (requesters can only see their own tickets)
+- Colored status and priority badges
